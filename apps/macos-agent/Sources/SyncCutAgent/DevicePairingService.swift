@@ -323,6 +323,7 @@ final class DevicePairingService {
         }
         if let token {
             request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+            request.setValue(agentSessionId, forHTTPHeaderField: "X-SyncCut-Agent-Session")
         }
         let (data, response) = try await session.data(for: request)
         guard let http = response as? HTTPURLResponse else {
