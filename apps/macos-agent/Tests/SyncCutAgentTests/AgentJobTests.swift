@@ -67,13 +67,13 @@ final class AgentJobTests: XCTestCase {
             let responseBody: Data
             switch request.url?.path ?? "" {
             case "/api/agent/jobs/next":
-                responseBody = Data(#"{\"job\":null}"#.utf8)
+                responseBody = Data(#"{"job":null}"#.utf8)
             case "/api/agent/jobs/job-123/heartbeat":
-                responseBody = Data(#"{\"ok\":true}"#.utf8)
+                responseBody = Data(#"{"ok":true}"#.utf8)
             case "/api/agent/jobs/job-123/complete":
-                responseBody = Data(#"{\"ok\":true}"#.utf8)
+                responseBody = Data(#"{"ok":true}"#.utf8)
             case "/api/agent/jobs/job-123/fail":
-                responseBody = Data(#"{\"ok\":true,\"retried\":false}"#.utf8)
+                responseBody = Data(#"{"ok":true,"retried":false}"#.utf8)
             default:
                 throw URLError(.badURL)
             }
